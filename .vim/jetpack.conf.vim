@@ -99,4 +99,7 @@ call jetpack#add('dart-lang/dart-vim-plugin', #{on_ft: ['dart']})
 " rust
 call jetpack#add('rust-lang/rust.vim', #{on_ft: ['rust']})
 
+" quint
+call jetpack#add('quint-co/quint', extend(#{on_ft: 'quint', rtp: 'editor-plugins/vim'}, configure#quint#hooks()))
+
 call jetpack#end()

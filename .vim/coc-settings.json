@@ -52,6 +52,11 @@
                     }
                 }
             }
+        },
+        "quint": {
+            "command": "quint-language-server",
+            "args": ["--stdio"],
+            "filetypes": ["quint"]
         }
     }
 }
