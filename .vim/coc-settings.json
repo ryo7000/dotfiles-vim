@@ -5,6 +5,8 @@
     "inlayHint.display": false,
     "diagnostic.warningSign": "! ",
     "snippets.userSnippetsDirectory": "~/.vim/UltiSnips",
+    "tsserver.enable": false,
+    "ts.enable": true,
     "languageserver": {
         "efm": {
             "command": "efm-langserver",

@@ -208,7 +208,7 @@ function! s:coc_ft_go()
 endfunction
 
 function! s:coc_ft_js_ts()
-  call configure#coc#add_extensions(['coc-tsserver'])
+  call configure#coc#add_extensions(['coc-tsserver', '@fannheyward/coc-ts'])
 
   augroup coc_ft_js_ts
     autocmd!
