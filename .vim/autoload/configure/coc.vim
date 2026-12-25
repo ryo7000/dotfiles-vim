@@ -186,7 +186,7 @@ function! configure#coc#hook_add()
     autocmd FileType rust call s:coc_ft_rust()
     autocmd FileType cpp call s:coc_ft_cpp()
     autocmd FileType go call s:coc_ft_go()
-    autocmd FileType javascript,typescript,typescriptreact call s:coc_ft_js_ts()
+    autocmd FileType javascript,javascriptreact,typescript,typescriptreact call s:coc_ft_js_ts()
     autocmd FileType vue call s:coc_ft_vue()
     autocmd FileType python call s:coc_ft_python()
     autocmd FileType dart call s:coc_ft_dart()
@@ -210,12 +210,7 @@ endfunction
 function! s:coc_ft_js_ts()
   call configure#coc#add_extensions(['coc-tsserver', '@fannheyward/coc-ts'])
 
-  augroup coc_ft_js_ts
-    autocmd!
-    " Use this instead of coc.preferences.formatOnSaveFiletypes to avoid timeout
-    " https://github.com/neoclide/coc.nvim/issues/3441
-    autocmd BufWritePre *.ts,*.tsx silent :call CocAction('format')
-  augroup end
+  call s:coc_setup_oxc()
 endfunction
 
 function! s:coc_ft_vue()
@@ -228,4 +223,29 @@ endfunction
 
 function! s:coc_ft_dart()
   call configure#coc#add_extensions(['coc-flutter'])
+endfunction
+
+function! s:coc_setup_oxc()
+  let root = getcwd()
+  let types = ['javascript', 'javascriptreact', 'typescript', 'typescriptreact']
+
+  for tool in ['oxfmt', 'oxlint']
+    let bin = root . '/node_modules/.bin/' . tool
+    if !executable(bin)
+      continue
+    endif
+
+    let server = #{
+          \ command: bin,
+          \ args: ['--lsp'],
+          \ cwd: root,
+          \ filetypes: types,
+          \ }
+
+    if tool ==# 'oxfmt'
+      let server.formatterPriority = 100
+    endif
+
+    call coc#config('languageserver.' . tool, server)
+  endfor
 endfunction

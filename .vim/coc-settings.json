@@ -1,7 +1,5 @@
 {
-    "[rust][go][cpp][vue][python][proto][dart][nix]": {
-      "coc.preferences.formatOnSave": true
-    },
+    "coc.preferences.formatOnSave": true,
     "inlayHint.display": false,
     "diagnostic.warningSign": "! ",
     "snippets.userSnippetsDirectory": "~/.vim/UltiSnips",
